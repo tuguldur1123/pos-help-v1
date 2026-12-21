@@ -382,7 +382,7 @@
         action.style.display = 'none';
       } else {
         action.style.display = 'block';
-        action.innerHTML = '<strong>Гүйцэтгэх үйлдэл:</strong> Үйлчилгээ гацсан байх магадлалтай тул эхлээд зүүн талын <strong>"Stop the service"</strong> товчлуур дээр дарж үйлчилгээг бүрэн зогсооно.<br><br>Үүний дараа үйлчилгээ бүрэн зогсож, таны компьютерын дэлгэц шинэчлэгдэн доорх зураг шиг буцаад <strong>"Start"</strong> төлөвтэй болж харагдах ёстой.<div class="wide-media"><img src="src/service/services_start.png" alt="Үйлчилгээ зогссоны дараах төлөв" data-zoom-focus="10 15"></div>Үүний дараа зүүн талын <strong>"Start the service"</strong> товчийг дахин дарж үйлчилгээгээ дахин ажиллуулаад доорх "Алхам 4" товчийг дарж шилжинэ үү.';
+        action.innerHTML = '<strong>Гүйцэтгэх үйлдэл:</strong> Үйлчилгээ гацсан байх магадлалтай тул эхлээд зүүн талын <strong>"Stop the service"</strong> товчлуур дээр дарж үйлчилгээг бүрэн зогсооно.<br><br>Үүний дараа үйлчилгээ бүрэн зогсож, таны компьютерын дэлгэц шинэчлэгдэн доорх зураг шиг буцаад <strong>"Start"</strong> төлөвтэй болж харагдах ёстой.<div class="wide-media"><img src="src/service/services_start.png" alt="Үйлчилгээ зогссоны дараах төлөв" data-zoom-focus="10 15"></div>Үүний дараа цонхоо хаалгүй дараагүй алхам луу шилжих товчлуур дээр дарж үргэлжүүлнэ үү';
       }
       next.style.display = 'block';
     }
