@@ -1,1 +1,9 @@
 /src/service/nafta.png
+
+.idea/
+**/build/
+**/.gradle/
+**/.dart_tool/
+**/.flutter-plugins*
+pos_help_flutter/
+Shunkhlai-POS-Help-latest.apk

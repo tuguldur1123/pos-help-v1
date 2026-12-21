@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Андройд посын тусламжийн гарын авлага</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+
+  <div class="sky-scene" aria-hidden="true">
+    <img id="sky-backdrop-current" class="sky-backdrop" src="src/station-cycle/frame-1.jpeg" alt="">
+    <img id="sky-backdrop-next" class="sky-backdrop" src="src/station-cycle/frame-2.jpeg" alt="">
+    <img id="sky-photo-dawn" class="sky-photo" src="src/station-cycle/frame-1.jpeg" data-time="05:00" alt="">
+    <img class="sky-photo" src="src/station-cycle/frame-2.jpeg" data-time="08:00" alt="">
+    <img class="sky-photo" src="src/station-cycle/frame-3.jpeg" data-time="12:00" alt="">
+    <img class="sky-photo" src="src/station-cycle/frame-4.jpeg" data-time="17:00" alt="">
+    <img class="sky-photo" src="src/station-cycle/frame-5.jpeg" data-time="18:30" alt="">
+    <img class="sky-photo" src="src/station-cycle/frame-6.jpeg" data-time="20:00" alt="">
+    <img class="sky-photo" src="src/station-cycle/frame-7.jpeg" data-time="21:30" alt="">
+    <img class="sky-photo" src="src/station-cycle/frame-8.jpeg" data-time="23:30" alt="">
+    <img class="sky-photo" src="src/station-cycle/frame-9.jpeg" data-time="02:00" alt="">
+    <div id="sun" class="celestial-body sun"></div>
+    <div id="moon" class="celestial-body moon"></div>
+  </div>
+
+  <div class="container">
+    <div class="theme-controls">
+      <time id="device-clock" class="device-clock"></time>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Гэрэлтэй болон харанхуй горим солих" title="Автомат горимд өдөр 06:00–18:00 гэрэлтэй, бусад үед харанхуй байна." onclick="toggleTheme()">
+        <span class="theme-track" aria-hidden="true">
+          <span class="theme-track-sun">☀</span>
+          <span class="theme-track-moon">☾</span>
+          <span id="theme-thumb" class="theme-thumb">☀</span>
+        </span>
+        <span id="theme-label">Автомат · Өдөр</span>
+      </button>
+      <button id="theme-auto-btn" class="theme-auto-btn" type="button" hidden onclick="useAutoTheme()">Автомат горим</button>
+    </div>
+
+    <!-- Үндсэн нүүр -->
+    <section id="home" class="page active">
+      <button class="menu-btn" onclick="showPage('trouble-1')">
+        Түгээгүүрт борлуулалт дамжуулахад алдаа гарлаа болон нэгтгэл авахад алдаа гарлаа
+      </button>
+
+      <button class="menu-btn" onclick="showPage('offline-1')">
+        Андройд ПОС терминалыг офлайн төлөвт шилжүүлэх заавар
+      </button>
+
+      <button class="menu-btn" onclick="showPage('online-1')">
+        Андройд ПОС терминалыг онлайн төлөвт шилжүүлэх заавар
+      </button>
+
+      <button class="menu-btn" type="button" onclick="window.location.href='network.html'">
+        Интернет сүлжээгүй үед ашиглах гарын авлага
+      </button>
+    </section>
+
+    <!-- Борлуулалт дамжуулахад алдаа: Алхам 1 -->
+    <section id="trouble-1" class="page">
+      <div class="top-nav">
+        <button class="back-link" onclick="showPage('home')">← Буцах</button>
+      </div>
+      <h2>Борлуулалт дамжуулахад алдаа заах тохиолдол</h2>
+      <div class="steps-box">
+        <p><strong>Алхам 1:</strong> ПОС төхөөрөмжийн дэлгэцийн дээд хэсэгт байрлах сүлжээний төлөвийг шалгаж, тохирох зургийг сонгоно уу.</p>
+      </div>
+      <div class="choice-grid">
+        <button class="choice-card" onclick="selectWifi(this, 'on')">
+          <img class="no-zoom" src="src/wifi/wifi_on.png" alt="Wi-Fi холбогдсон">
+          <strong>Wi-Fi сүлжээ холбогдсон байна</strong>
+        </button>
+        <button class="choice-card" onclick="selectWifi(this, 'off')">
+          <img class="no-zoom" src="src/wifi/wifi_off.png" alt="Wi-Fi холбогдоогүй">
+          <strong>Wi-Fi сүлжээ холбогдоогүй байна</strong>
+        </button>
+      </div>
+      <div id="wifi-warning" class="warning-note" style="display:none;">
+        Өнөөдрийн ээлж хариуцсан IT инженер рүү техникийн дуудлага бүртгүүлээд холбогдож тус асуудлыг шийдвэрлүүлнэ үү.
+      </div>
+      <div class="footer-action">
+        <button id="trouble-next-1" class="primary-btn" style="display:none;" onclick="showPage('trouble-2')">Дараах алхам руу шилжих →</button>
+      </div>
+    </section>
+
+    <!-- Алхам 2 -->
+    <section id="trouble-2" class="page">
+      <div class="top-nav">
+        <button class="back-link" onclick="showPage('trouble-1')">← Буцах</button>
+      </div>
+      <h2>Борлуулалт дамжуулахад алдаа заах тохиолдол</h2>
+      <div class="steps-box">
+        <p>Төв компьютер дээр дараах үйлдлүүдийг дарааллын дагуу гүйцэтгэнэ үү:</p>
+        <ol class="steps-list">
+          <li>Компьютерын гарын <strong>Windows товчлуур</strong> дээр дарна.</li>
+          <li>Хайлтын хэсэгт <strong>"services"</strong> гэж бичнэ.</li>
+          <li>Илэрсэн Services аппликейшн дээр хулганы <strong>баруун товчийг (mouse 2)</strong> дарна.</li>
+          <li>Нэмэлт цэснээс <strong>"Run as administrator"</strong> сонголтыг хийж ажиллуулна уу.</li>
+        </ol>
+      </div>
+      <div class="video-launch">
+        <button class="video-launch-btn" type="button" onclick="openInstructionVideo('video/services.mp4')">▶ Тайлбар бичлэг үзэх</button>
+      </div>
+      <div class="steps-box">
+        <p><strong>Алхам 2.1:</strong> "Run as administrator" үйлдлийг хийсний дараа дэлгэц дээр гарч ирсэн баталгаажуулах цонхны хэлбэрийг сонгоно уу.</p>
+      </div>
+      <div class="choice-grid">
+        <button class="choice-card credential-choice-card" type="button" aria-pressed="false" onclick="selectCredential(this)">
+          <span class="credential-card-inner">
+            <span class="credential-card-face credential-card-front" aria-hidden="false">
+              <img class="no-zoom" src="src/service/domain.png" alt="Администраторын нэвтрэх цонх">
+            </span>
+            <span class="credential-card-face credential-card-back" aria-hidden="true">
+              <strong>Нэвтрэх мэдээлэл:</strong>
+              <span>Username : sysops01</span>
+                <span>Password : Q2d07.r0m </span>
+            </span>
+          </span>
+        </button>
+        <button class="choice-card credential-choice-card" type="button" aria-pressed="false" onclick="selectCredential(this)">
+          <span class="credential-card-inner">
+            <span class="credential-card-face credential-card-front" aria-hidden="false">
+              <img class="no-zoom" src="src/service/nafta-public.png" alt="Администраторын нэвтрэх цонхны өөр хэлбэр">
+            </span>
+            <span class="credential-card-face credential-card-back" aria-hidden="true">
+              <strong>Нэвтрэх мэдээлэл:</strong>
+                <span>Password : nisshunkhlai </span>
+            </span>
+          </span>
+        </button>
+      </div>
+      <div class="footer-action">
+        <button id="trouble-next-2" class="primary-btn" style="display:none;" onclick="showPage('trouble-3')">Алхам 3 руу шилжих →</button>
+      </div>
+    </section>
+
+    <!-- Алхам 3 -->
+    <section id="trouble-3" class="page">
+      <div class="top-nav">
+        <button class="back-link" onclick="showPage('trouble-2')">← Буцах</button>
+      </div>
+      <h2>Борлуулалт дамжуулахад алдаа заах тохиолдол</h2>
+      <div class="steps-box">
+        <p><strong>Алхам 3:</strong> Сонгосон цонхны дагуу нэвтрэх нэр болон нууц үгийг оруулж <strong>"Yes"</strong> товчийг дарснаар <strong>Services</strong> үндсэн цонх нээгдэнэ.</p>
+      </div>
+      <div class="steps-box">
+        <p><strong>Үйлчилгээг (Services) хайж дахин ажиллуулах заавар:</strong></p>
+        <ol class="steps-list">
+          <li><strong>Жагсаалтыг эрэмбэлэх:</strong> Нээгдсэн цонхны жагсаалтын дээд хэсэгт байрлах <strong>"Name"</strong> багана дээр дарж, үйлчилгээнүүдийг цагаан толгойн дарааллаар эрэмбэлнэ.</li>
+          <li><strong>Shunkhlai үйлчилгээг хайж олох:</strong> Жагсаалтын аль нэг мөр дээр дараад, гарын хавтангаас <strong>"S"</strong> үсгийг дарахад тухайн үсгээр эхэлсэн үйлчилгээнүүд рүү шилжинэ. Тэндээс <strong>"ShunkhlaiPTSMaster"</strong> гэсэн нэртэй үйлчилгээг олно уу.</li>
+          <li><strong>Үйлчилгээний өнөөгийн төлөвийг сонгох:</strong> "ShunkhlaiPTSMaster" үйлчилгээг сонгоход зүүн талын цонхонд таны компьютерын дэлгэц дээр аль төлөв харагдаж байна вэ? Тохирохыг нь доороос сонгоно уу.</li>
+        </ol>
+      </div>
+      <div class="wide-media">
+        <img src="src/service/services.png" alt="Windows Services цонх" data-zoom-focus="22 11">
+      </div>
+      <div class="choice-grid">
+        <button class="choice-card service-state-choice service-state-start" type="button" aria-pressed="false" onclick="selectService(this, 'start')">
+          <span class="service-choice-inner">
+            <span class="service-choice-face service-choice-front" aria-hidden="false">
+              <img src="src/service/services_start.png" alt="Shunkhlai PTS Master зогссон, Start the service харагдаж байна" data-zoom-focus="10 15">
+              <span class="service-choice-caption">
+                <span class="service-choice-badge">ЗОГССОН · START</span>
+                <span>"Start the service" гэж харагдаж байна</span>
+              </span>
+            </span>
+            <span class="service-choice-face service-choice-back" aria-hidden="true">
+              <strong>START сонгогдлоо</strong>
+              <span>Энэ төлөвт нэмэлт үйлдэл хийх шаардлагагүй. Service цонхыг хаалгүй үлдээгээд дараагийн алхам руу шилжинэ үү.</span>
+            </span>
+          </span>
+        </button>
+        <button class="choice-card service-state-choice service-state-running" type="button" aria-pressed="false" onclick="selectService(this, 'stop')">
+          <span class="service-choice-inner">
+            <span class="service-choice-face service-choice-front" aria-hidden="false">
+              <img src="src/service/services_stop.png" alt="Shunkhlai PTS Master ажиллаж байна, Stop болон Restart харагдаж байна" data-zoom-focus="10 15">
+              <span class="service-choice-caption">
+                <span class="service-choice-badge">АЖИЛЛАЖ БАЙНА · STOP / RESTART</span>
+                <span>"Stop" болон "Restart" гэж харагдаж байна</span>
+              </span>
+            </span>
+            <span class="service-choice-face service-choice-back" aria-hidden="true">
+              <strong>STOP / RESTART сонгогдлоо</strong>
+              <span>Доорх гүйцэтгэх үйлдлийн зааврыг дагана уу.</span>
+            </span>
+          </span>
+        </button>
+      </div>
+      <div id="service-action" class="warning-note" style="display:none;"></div>
+      <div class="footer-action">
+        <button id="trouble-next-3" class="primary-btn" style="display:none;" onclick="showPage('trouble-4')">Алхам 4 рүү шилжих →</button>
+      </div>
+    </section>
+
+    <!-- Алхам 4 -->
+    <section id="trouble-4" class="page">
+      <div class="top-nav">
+        <button class="back-link" onclick="showPage('trouble-3')">← Буцах</button>
+      </div>
+      <h2>Борлуулалт дамжуулахад алдаа заах тохиолдол</h2>
+      <div class="steps-box">
+        <p><strong>Алхам 4:</strong> PTS Config програмыг ажиллуулж, тохиргоог шалгах заавар.</p>
+        <ol class="steps-list">
+          <li>Компьютерын дэлгэц дээр байрлах <strong>"PTSConfig"</strong> эсвэл холбогдох хавтсыг нээнэ.</li>
+          <li>
+            Програм дээр хулганы баруун товчийг дарж <strong>"Run as administrator"</strong> сонголтоор ажиллуулна уу.
+          </li>
+        </ol>
+      </div>
+      <div class="video-launch">
+        <button class="video-launch-btn" type="button" onclick="openInstructionVideo('video/pts_config.mp4')">▶ Тайлбар бичлэг үзэх</button>
+      </div>
+      <div class="wide-media">
+        <img class="no-zoom" src="src/service/pts_config1.png" alt="PTS Config цонх">
+      </div>
+      <div class="steps-box">
+        <p><strong>PTS Config програм нээгдсэн байдал:</strong> Програмыг амжилттай ажиллуулсны дараа таны дэлгэц дээр дээрх зурагтай адил тохиргооны үндсэн цонх нээгдэнэ.</p>
+      </div>
+      <div class="footer-action">
+        <button class="primary-btn" onclick="showPage('trouble-5')">Алхам 5 рүү шилжих →</button>
+      </div>
+    </section>
+
+    <!-- Алхам 5 -->
+    <section id="trouble-5" class="page">
+      <div class="top-nav">
+        <button class="back-link" onclick="showPage('trouble-4')">← Буцах</button>
+      </div>
+      <h2>Алхам 5: Төв компьютер дээр холболтыг шалгах</h2>
+      <div class="steps-box">
+        <p><strong>Түгээгүүрийн холболтыг шалгаж баталгаажуулах заавар:</strong></p>
+        <ol class="steps-list">
+          <li>PTS Config програм дотроос хамгийн эхэнд байрлах <strong>"Connect"</strong> товчийг дарна.</li>
+          <li>Холболт амжилттай болж, улаан өнгөөр <strong>"Connected"</strong> гэсэн бичиг гарахыг хүлээнэ.</li>
+          <li>Холбогдсоны дараа доод талын цэснээс <strong>"Control"</strong> гэсэн сонголтыг дарж нээнэ.</li>
+          <li>Шинээр нээгдсэн цонхонд <strong>"Turn on"</strong> товчийг дарахад түгээгүүрүүд шууд холбогдож, төлөв нь <strong>Idle</strong> эсвэл <strong>Nozzle work</strong> болж солигдоно.</li>
+          <li>Үүний дараа <strong>"Restart PTS controller"</strong> товчлуур дээр дарахад түр хугацаанд <strong>Offline</strong> төлөвт шилжээд буцаад хэвийн <strong>Idle / Nozzle work</strong> төлөвт орно.</li>
+          <li>Шалгаж дууссаны дараа заавал <strong>"Turn off"</strong> товчийг дарж, хамгийн сүүлд нь <strong>"Disconnect"</strong> товчийг дарж програмыг хаана уу.</li>
+        </ol>
+      </div>
+      <div class="video-launch">
+        <button class="video-launch-btn" type="button" onclick="openInstructionVideo('video/disconnect.mp4')">▶ Тайлбар бичлэг үзэх</button>
+      </div>
+      <div class="footer-action">
+        <button class="primary-btn" onclick="showPage('trouble-5-1')">Алхам 5.1 рүү шилжих →</button>
+      </div>
+    </section>
+
+    <!-- Алхам 5.1 -->
+    <section id="trouble-5-1" class="page">
+      <div class="top-nav">
+        <button class="back-link" onclick="showPage('trouble-5')">← Алхам 5 руу буцах</button>
+      </div>
+      <h2>Алхам 5.1: Shunkhlai PTS Master сервисийг асаах</h2>
+      <div class="steps-box">
+        <p>PTS Config-оос Disconnect хийсний дараа Shunkhlai PTS Master сервис Stop төлөвт үлдсэн байж болно.</p>
+      </div>
+      <div class="warning-note">
+        <strong>Гүйцэтгэх үйлдэл:</strong> Services цонхны зүүн талын <strong>"Start the service"</strong> товч дээр дарж Shunkhlai PTS Master сервисийг асаана уу.
+      </div>
+      <div class="wide-media service-step-zoom">
+        <img class="no-zoom" src="src/service/services_start.png" alt="Shunkhlai PTS Master — Start the service">
+      </div>
+      <div class="steps-box">
+        <p>Сервис амжилттай асахад доорх зураг шиг <strong>"Stop the service"</strong> болон <strong>"Restart the service"</strong> сонголт харагдана. Энэ төлөвийг шалгасны дараа Алхам 6 руу шилжинэ үү.</p>
+      </div>
+      <div class="wide-media service-step-zoom">
+        <img class="no-zoom" src="src/service/services_stop.png" alt="Shunkhlai PTS Master — Stop the service болон Restart the service">
+      </div>
+      <div class="footer-action">
+        <button id="trouble-next-5-1" class="primary-btn" aria-expanded="false" aria-controls="service-start-confirmation" onclick="showServiceStartConfirmation()">Алхам 6 рүү шилжих →</button>
+        <div id="service-start-confirmation" class="warning-note service-start-confirmation" role="group" aria-labelledby="service-start-question" hidden>
+          <p id="service-start-question"><strong>Та Shunkhlai PTS Master service-ийн "Start the service" товчлуур дээр дарсан уу?</strong></p>
+          <div class="service-start-confirmation-actions">
+            <button class="primary-btn" type="button" onclick="confirmServiceStarted()">Тийм</button>
+            <button class="secondary-btn" type="button" onclick="showServiceStartReminder()">Үгүй</button>
+          </div>
+          <p id="service-start-reminder" class="service-start-reminder" role="status" hidden>Та одоо Shunkhlai PTS Master service-ийг асаана уу.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Алхам 6 -->
+    <section id="trouble-6" class="page">
+      <div class="top-nav">
+        <button class="back-link" onclick="showPage('trouble-5-1')">← Алхам 5.1 руу буцах</button>
+      </div>
+      <h2>Алхам 6: Андройд ПОС терминал дээрээс түгээгүүрийн милл гарч ирж байгааг шалгах</h2>
+      <div class="steps-box">
+        <p><strong>Гүйцэтгэх зааварчилгаа:</strong></p>
+        <ol class="steps-list">
+          <li>Андройд ПОС терминалаас <strong>"Нэгтгэл"</strong> гэсэн товчлуур дээр дарна.</li>
+          <li>Хошууны бүх мэдээлэл гарч иртэл түр хүлээнэ. Түгээгүүрийн милл бүрэн гарч ирэхэд <strong>"Нэгтгэл эхлүүлэх"</strong> товчлуур идэвхтэй болно.</li>
+          <li><u>Тус товчлуур дээр дарахгүйгээр</u> дэлгэцийн дээд хэсэгт байрлах <strong>Байшин хэлбэртэй Icon (Home)</strong> дээр дарж үндсэн дэлгэц рүү буцна.</li>
+          <li>Буцаж ороод <strong>"Түгээлт эхлүүлэх"</strong> гэж орно. Ингэснээр хошуунд борлуулалт дамжуулахад алдаа гарахгүй, хэвийн ажиллана.</li>
+        </ol>
+      </div>
+      <div class="image-grid">
+        <div class="img-card">
+          <div class="img-wrapper"><img src="src/service/screen6.png" alt="Нэгтгэл цэс"></div>
+          <div class="img-caption">Нэгтгэл цэс</div>
+        </div>
+        <div class="img-card">
+          <div class="img-wrapper"><img src="src/service/screen2.png" alt="Уншиж буй төлөв"></div>
+          <div class="img-caption">Уншиж байна</div>
+        </div>
+        <div class="img-card">
+          <div class="img-wrapper"><img src="src/service/screen3.png" alt="Милл гарсан төлөв"></div>
+          <div class="img-caption">Милл гарсан</div>
+        </div>
+      </div>
+      <div class="warning-note">
+        <strong>Хэрэв Зураг 2 шиг тасралтгүй уншаад милл гарч ирэхгүй байвал:</strong><br>
+        Холболтын IP хаяг зөрүүтэй байх магадлалтай тул дараагийн зааврыг үргэлжлүүлэн шалгана уу.
+      </div>
+      <div class="success-note">
+        <strong>Борлуулалт шалгах процесс дууслаа.</strong><br>
+        Түгээгүүрийн милл хэвийн уншигдсан бол ПОС терминал дээр борлуулалт амжилттай хийгдэх болно.
+      </div>
+      <div class="footer-action">
+        <button class="primary-btn" onclick="showPage('trouble-7')">Милл гарч ирэхгүй бол Алхам 7 →</button>
+      </div>
+    </section>
+
+    <!-- Алхам 7 -->
+    <section id="trouble-7" class="page">
+      <div class="top-nav">
+        <button class="back-link" onclick="showPage('trouble-6')">← Буцах</button>
+      </div>
+      <h2>Алхам 7: Компьютерын IP хаяг шалгаж, ПОС дээр тохируулах</h2>
+      <div class="steps-box">
+        <p><strong>Төв компьютерын IPv4 хаяг харах заавар:</strong></p>
+        <ol class="steps-list">
+          <li>Компьютерын гарын <strong>Windows товчлуур</strong> дээр дарж <strong>"cmd"</strong> гэж бичиж хайна.</li>
+          <li>Илэрсэн Command Prompt цонхыг нээж, цонхонд <strong>"ipconfig"</strong> гэж бичээд гарын <strong>Enter</strong> товчийг дарна.</li>
+          <li>Гарч ирсэн мэдээллүүд дундаас <strong>IPv4 Address</strong> мөрний ард байрлах <strong>192.168.х.х</strong> гэсэн хаягийг харна.</li>
+        </ol>
+      </div>
+      <div class="video-launch">
+        <button class="video-launch-btn" type="button" onclick="openInstructionVideo('video/ip_address.mp4')">▶ Тайлбар бичлэг үзэх</button>
+      </div>
+      <div class="steps-box">
+        <p><strong>Андройд ПОС терминал дээр хаяг шалгаж, өөрчлөх заавар:</strong></p>
+        <ol class="steps-list">
+          <li>Андройд ПОС терминалыг дараах зургуудын дагуу нээж шалгана (<strong>Screen1, Screen4, Screen5</strong>).</li>
+          <li><strong>Screen5</strong> дэлгэц дээрх <strong>192.168.х.х</strong> хаягийг дээрх ipconfig-оор гарч ирсэн IPv4 хаягтай адилхан байгаа эсэхийг тулгана.</li>
+          <li>Хэрэв хаяг нь <u>өөр байвал</u> ПОС төхөөрөмж дээрх хаягийг ipconfig-оор гарч ирсэн хаягтай яг ижилхэн болгон засаж бичээд <strong>"Хадгалах"</strong> товчлуур дээр дарна.</li>
+        </ol>
+      </div>
+      <div class="image-grid">
+        <div class="img-card">
+          <div class="img-wrapper"><img src="src/service/screen1.png" alt="ПОС тохиргоо"></div>
+          <div class="img-caption">Зураг 1 (Screen1)</div>
+        </div>
+        <div class="img-card">
+          <div class="img-wrapper"><img src="src/service/screen4.png" alt="ПОС PTS тохиргоо"></div>
+          <div class="img-caption">Зураг 4 (Screen4)</div>
+        </div>
+        <div class="img-card">
+          <div class="img-wrapper"><img src="src/service/screen5.png" alt="POS IP хаяг"></div>
+          <div class="img-caption">Зураг 5 (Screen5 - IP хаяг)</div>
+        </div>
+      </div>
+      <div class="success-note">
+        <strong>Баталгаажуулалт:</strong> IP хаягийг хадгалсны дараа ПОС терминал дээр дахин "Нэгтгэл" цэс рүү ороход
+        <strong>Screen1 → Screen2 → Screen3</strong> дарааллаар хэвийн уншиж, Screen3-тай адилхан милл бүрэн гарч ирэх ёстой.
+        Ингэсэн тохиолдолд хошуунд борлуулалт дамжуулахад ямар нэгэн алдаа гарахгүй, хэвийн үргэлжилнэ.
+      </div>
+      <div class="image-grid">
+        <div class="img-card">
+          <div class="img-wrapper"><img src="src/service/screen6.png" alt="Дахин шалгалт: Нэгтгэл цэс"></div>
+          <div class="img-caption">Screen1 (Нэгтгэл)</div>
+        </div>
+        <div class="img-card">
+          <div class="img-wrapper"><img src="src/service/screen2.png" alt="Дахин шалгалт: уншиж байна"></div>
+          <div class="img-caption">Screen2 (Уншиж байна)</div>
+        </div>
+        <div class="img-card">
+          <div class="img-wrapper"><img src="src/service/screen3.png" alt="Дахин шалгалт: амжилттай"></div>
+          <div class="img-caption">Screen3 (Амжилттай)</div>
+        </div>
+      </div>
+      <div class="footer-action">
+        <button class="secondary-btn" onclick="showCompletionNotice()">Үндсэн цэслүү буцах</button>
+      </div>
+    </section>
+
+    <!-- Офлайн болгох 1 -->
+    <section id="offline-1" class="page">
+      <div class="top-nav">
+        <button class="back-link" onclick="showPage('home')">← Буцах</button>
+      </div>
+
+      <h2>Андройд ПОС терминалыг офлайн төлөвт шилжүүлэх заавар</h2>
+
+      <div class="steps-box">
+        <p>Андройд пос терминалыг офлайн төлөвт шилжүүлэх арга:</p>
+        <ol class="steps-list">
+          <li>Доорх зургуудыг харж эхлээд <strong>Тохиргоо</strong> цэсийг сонгоно уу.</li>
+          <li>Тохиргоо дотроос <strong>PTS тохиргоог</strong> сонгоно уу.</li>
+          <li><strong>Офлайн болгох</strong> гэсэн товчлуур дээр дарна уу.</li>
+        </ol>
+      </div>
+
+      <div class="image-grid">
+        <div class="img-card">
+          <div class="img-wrapper">
+            <img src="src/TMS/offline bolgoh 1.PNG" alt="Зураг 1">
+          </div>
+          <div class="img-caption">Зураг 1</div>
+        </div>
+        <div class="img-card">
+          <div class="img-wrapper">
+            <img src="src/TMS/offline bolgoh 2.PNG" alt="Зураг 2">
+          </div>
+          <div class="img-caption">Зураг 2</div>
+        </div>
+        <div class="img-card">
+          <div class="img-wrapper">
+            <img src="src/TMS/offline bolgoh 3.PNG" alt="Зураг 3">
+          </div>
+          <div class="img-caption">Зураг 3</div>
+        </div>
+      </div>
+
+      <div class="footer-action">
+        <button class="primary-btn" onclick="showPage('offline-2')">Дараагийн алхам →</button>
+      </div>
+    </section>
+
+    <!-- Офлайн болгох 2 -->
+    <section id="offline-2" class="page">
+      <div class="top-nav">
+        <button class="back-link" onclick="showPage('offline-1')">← Буцах</button>
+      </div>
+
+      <h2>Андройд ПОС терминалыг офлайн төлөвт шилжүүлэх заавар</h2>
+
+      <div class="steps-box">
+        <ol class="steps-list" start="4">
+          <li><strong>Офлайн болгох</strong> гэх товч дарах үед таньд <em>"OTP код оруулна уу"</em> гэх шинэ цонх гарч ирнэ.</li>
+          <li>Шуурхай зохицуулалтын албанаас таньд 4 орон бүхий тоог оруулаад батлах товч дарна.</li>
+          <li>Үндсэн дэлгэц дээрх <strong>Борлуулалт</strong> цонх гарч ирнэ.</li>
+        </ol>
+      </div>
+
+      <div class="image-grid">
+        <div class="img-card">
+          <div class="img-wrapper">
+            <img src="src/TMS/offline bolgoh 4.PNG" alt="Зураг 4">
+          </div>
+          <div class="img-caption">Зураг 4</div>
+        </div>
+        <div class="img-card">
+          <div class="img-wrapper">
+            <img src="src/TMS/offline bolgoh 5.PNG" alt="Зураг 5">
+          </div>
+          <div class="img-caption">Зураг 5</div>
+        </div>
+        <div class="img-card">
+          <div class="img-wrapper">
+            <img src="src/TMS/offline bolgoh 6.PNG" alt="Зураг 6">
+          </div>
+          <div class="img-caption">Зураг 6</div>
+        </div>
+      </div>
+
+      <div class="success-note">
+        Ийнхүү та андройд пос терминалыг офлайн төлөвт амжилттай шилжүүлж чадлаа. Танд амжилт хүсье!
+      </div>
+
+      <div class="footer-action">
+        <button class="secondary-btn" onclick="showPage('home')">Үндсэн цэслүү буцах</button>
+      </div>
+    </section>
+
+    <!-- Онлайн болгох 1 -->
+    <section id="online-1" class="page">
+      <div class="top-nav">
+        <button class="back-link" onclick="showPage('home')">← Буцах</button>
+      </div>
+
+      <h2>Андройд ПОС терминалыг онлайн төлөвт шилжүүлэх заавар</h2>
+
+      <div class="steps-box">
+        <p>Андройд пос терминалыг онлайн төлөвт шилжүүлэх арга:</p>
+        <ol class="steps-list">
+          <li>Доорх зургуудыг харж эхлээд <strong>Тохиргоо</strong> цэсийг сонгоно уу.</li>
+          <li>Тохиргоо дотроос <strong>PTS тохиргоог</strong> сонгоно уу.</li>
+          <li><strong>Онлайн болгох</strong> гэсэн товчлуур дээр дарна уу.</li>
+        </ol>
+      </div>
+
+      <div class="image-grid">
+        <div class="img-card">
+          <div class="img-wrapper">
+            <img src="src/TMS/online1.PNG" alt="Зураг 1">
+          </div>
+          <div class="img-caption">Зураг 1</div>
+        </div>
+        <div class="img-card">
+          <div class="img-wrapper">
+            <img src="src/TMS/offline bolgoh 2.PNG" alt="Зураг 2">
+          </div>
+          <div class="img-caption">Зураг 2</div>
+        </div>
+        <div class="img-card">
+          <div class="img-wrapper">
+            <img src="src/TMS/online2.PNG" alt="Зураг 3">
+          </div>
+          <div class="img-caption">Зураг 3</div>
+        </div>
+      </div>
+
+      <div class="footer-action">
+        <button class="primary-btn" onclick="showPage('online-2')">Дараагийн алхам →</button>
+      </div>
+    </section>
+
+    <!-- Онлайн болгох 2 -->
+    <section id="online-2" class="page">
+      <div class="top-nav">
+        <button class="back-link" onclick="showPage('online-1')">← Буцах</button>
+      </div>
+
+      <h2>Андройд ПОС терминалыг онлайн төлөвт шилжүүлэх заавар</h2>
+
+      <div class="steps-box">
+        <ol class="steps-list" start="4">
+          <li><strong>Онлайн болгох</strong> гэх товч дарах үед таньд <em>"OTP код оруулна уу"</em> гэх шинэ цонх гарч ирнэ.</li>
+          <li>Шуурхай зохицуулалтын албанаас таньд 4 орон бүхий тоог оруулаад батлах товч дарна.</li>
+          <li>Үндсэн дэлгэц дээрх <strong>Түгээлт эхлүүлэх</strong> цонх гарч ирнэ.</li>
+        </ol>
+      </div>
+
+      <div class="image-grid">
+        <div class="img-card">
+          <div class="img-wrapper">
+            <img src="src/TMS/offline bolgoh 4.PNG" alt="Зураг 4">
+          </div>
+          <div class="img-caption">Зураг 4</div>
+        </div>
+        <div class="img-card">
+          <div class="img-wrapper">
+            <img src="src/TMS/offline bolgoh 5.PNG" alt="Зураг 5">
+          </div>
+          <div class="img-caption">Зураг 5</div>
+        </div>
+        <div class="img-card">
+          <div class="img-wrapper">
+            <img src="src/TMS/online3.PNG" alt="Зураг 6">
+          </div>
+          <div class="img-caption">Зураг 6</div>
+        </div>
+      </div>
+
+      <div class="success-note">
+        Ийнхүү та андройд пос терминалыг онлайн төлөвт амжилттай шилжүүлж чадлаа. Танд амжилт хүсье!
+      </div>
+
+      <div class="footer-action">
+        <button class="secondary-btn" onclick="showPage('home')">Үндсэн цэслүү буцах</button>
+      </div>
+    </section>
+
+  </div>
+
+  <div id="instruction-video-modal" class="instruction-video-modal" role="dialog" aria-modal="true" aria-label="Тайлбар бичлэг" hidden>
+    <button class="instruction-video-close" type="button" aria-label="Бичлэг хаах" data-close-instruction-video>×</button>
+    <video id="instruction-video" src="video/services.mp4" controls muted playsinline preload="none"></video>
+  </div>
+
+  <div id="image-zoom-modal" class="image-zoom-modal" role="dialog" aria-modal="true" aria-label="Томруулсан зураг" hidden>
+    <button class="image-zoom-close" type="button" aria-label="Зураг хаах" data-close-image-zoom>×</button>
+    <img id="image-zoom-content" alt="">
+  </div>
+
+  <dialog id="completion-dialog" class="completion-dialog" aria-labelledby="completion-title">
+    <span class="completion-label"></span>
+    <h2 id="completion-title">Баяр хүргэе!</h2>
+    <p>Та одоо түгээгүүрээ амжилттай удирдаж чаддаг боллоо.</p>
+    <button class="primary-btn" type="button" onclick="returnToHomeAfterCompletion()">Баярлалаа</button>
+  </dialog>
+
+  <script src="script.js?v=87e5a53"></script>
+
+</body>
+</html>

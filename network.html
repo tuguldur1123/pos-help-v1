@@ -50,7 +50,7 @@
   /* NAV */
   nav {
     position: sticky;
-    top: 0;
+    top: 52px;
     z-index: 100;
     background: var(--white);
     border-bottom: 1px solid var(--border);
@@ -107,17 +107,57 @@
   .back-main {
     display: inline-flex;
     align-items: center;
-    min-height: 32px;
-    margin-right: 8px;
-    padding: 6px 10px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
+    justify-content: center;
+    min-height: 48px;
+    width: 100%;
+    padding: 10px 16px;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
     color: var(--blue-dark);
     background: white;
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
+  }
+
+  .back-main-bar {
+    background: white;
+  }
+
+  .network-status {
+    position: sticky;
+    top: 0;
+    z-index: 110;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    min-height: 52px;
+    padding: 8px 24px;
+    background: rgba(17, 24, 39, 0.96);
+    color: white;
+  }
+
+  .network-status .status-clock {
+    margin-right: auto;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+  }
+
+  .network-status .status-greeting {
+    font-size: 13px;
+  }
+
+  .network-theme-toggle {
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 999px;
+    background: rgba(255,255,255,0.12);
+    color: white;
+    min-height: 34px;
+    padding: 5px 10px;
+    cursor: pointer;
   }
 
   /* HERO */
@@ -412,6 +452,44 @@
     line-height: 1.6;
   }
 
+  body[data-network-theme="dark"] {
+    --gray-50: #172033;
+    --gray-100: #243146;
+    --gray-200: #334155;
+    --text: #e5e7eb;
+    --muted: #cbd5e1;
+    --border: #475569;
+    --white: #243146;
+  }
+
+  body[data-network-theme="dark"] .back-main,
+  body[data-network-theme="dark"] .back-main-bar,
+  body[data-network-theme="dark"] nav {
+    background: #243146;
+  }
+
+  body[data-network-theme="dark"] .network-status {
+    background: rgba(17, 24, 39, 0.96);
+  }
+
+  body[data-network-theme="dark"] .info-box.tip {
+    background: #1f4038;
+    border-color: #3d7568;
+    color: #dcebe7;
+  }
+
+  body[data-network-theme="dark"] .info-box.warn {
+    background: #59402a;
+    border-color: #87684a;
+    color: #f5eadf;
+  }
+
+  body[data-network-theme="dark"] .info-box.info {
+    background: #293e63;
+    border-color: #45658f;
+    color: #dce7f7;
+  }
+
   .info-box.warn { background: var(--orange-light); border: 1px solid #fde68a; border-left: 3px solid #f59e0b; }
   .info-box.tip { background: var(--green-light); border: 1px solid #a7f3d0; border-left: 3px solid #34d399; }
   .info-box.info { background: var(--blue-light); border: 1px solid #bfdbfe; border-left: 3px solid var(--blue-mid); }
@@ -617,7 +695,6 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-    .back-main { margin-left: auto; margin-right: 0; }
     .nav-links {
       display: flex;
       width: 100%;
@@ -626,6 +703,7 @@
       padding-bottom: 2px;
     }
     .nav-link { flex: 0 0 auto; }
+    .network-status { padding: 8px 16px; }
     .hero { padding: 32px 16px 28px; }
     .hero-stats { gap: 16px; }
     main { padding: 20px 16px 40px; }
@@ -645,6 +723,12 @@
 </head>
 <body>
 
+<header class="network-status" aria-label="Төхөөрөмжийн цаг болон горим">
+  <time id="network-clock" class="status-clock"></time>
+  <span id="network-greeting" class="status-greeting"></span>
+  <button id="network-theme-toggle" class="network-theme-toggle" type="button" aria-label="Гэрэлтэй/харанхуй горим солих">☀ ☾</button>
+</header>
+
 <!-- NAV -->
 <nav>
   <a class="nav-logo" href="#" onclick="goStep(0)">
@@ -653,7 +737,6 @@
     </div>
     ШТС Гарын авлага
   </a>
-  <a class="back-main" href="main.html">← Үндсэн нүүр</a>
   <div class="nav-links">
     <button class="nav-link active" onclick="goStep(0)">Эхлэл</button>
     <button class="nav-link" onclick="goStep(1)">Хөрвүүлэгч</button>
@@ -662,6 +745,9 @@
     <button class="nav-link" onclick="goStep(4)">Инженер</button>
   </div>
 </nav>
+<div class="back-main-bar">
+  <a class="back-main" href="main.html">← Үндсэн нүүр</a>
+</div>
 
 <!-- HERO -->
 <div class="hero">
@@ -1448,7 +1534,13 @@
 
   function qbox(html, type) {
     // type: 'info'|'warn'|'ok'|'err'
-    const styles = {
+    const dark = document.body.dataset.networkTheme === 'dark';
+    const styles = dark ? {
+      info: {bg:'#293e63', border:'#45658f', color:'#dce7f7'},
+      warn: {bg:'#59402a', border:'#87684a', color:'#f5eadf'},
+      ok:   {bg:'#1f4038', border:'#3d7568', color:'#dcebe7'},
+      err:  {bg:'#60343a', border:'#8a5158', color:'#f8e1e4'},
+    } : {
       info: {bg:'#ebf5ff', border:'#bfdbfe', color:'#1e429f'},
       warn: {bg:'#fffbeb', border:'#fde68a', color:'#92400e'},
       ok:   {bg:'#f0fdf4', border:'#a7f3d0', color:'#065f46'},
@@ -1657,6 +1749,29 @@
       }
     }
   }
+
+  function updateNetworkStatus() {
+    const now = new Date();
+    const date = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`;
+    const time = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+    const hour = now.getHours();
+    let greeting = 'Шөнийн мэнд';
+    if (hour >= 6 && hour < 12) greeting = 'Өглөөний мэнд';
+    else if (hour >= 12 && hour < 18) greeting = 'Өдрийн мэнд';
+    else if (hour >= 18 && hour < 22) greeting = 'Оройн мэнд';
+    document.getElementById('network-clock').textContent = `${date} ${time}`;
+    const celestial = hour >= 6 && hour < 18 ? '☀' : '☾';
+    document.getElementById('network-greeting').textContent = `${celestial} ${greeting}`;
+  }
+
+  updateNetworkStatus();
+  setInterval(updateNetworkStatus, 1000);
+
+  const networkThemeToggle = document.getElementById('network-theme-toggle');
+  networkThemeToggle.addEventListener('click', () => {
+    const isDark = document.body.dataset.networkTheme === 'dark';
+    document.body.dataset.networkTheme = isDark ? 'light' : 'dark';
+  });
 
   function toggleCheck(li) {
     li.classList.toggle('done');
